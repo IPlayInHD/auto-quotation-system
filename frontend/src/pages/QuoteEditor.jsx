@@ -84,6 +84,7 @@ function ItemPicker({ items, categories, onAdd, onClose }) {
 
 export default function QuoteEditor({ quoteId, onClose }) {
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   const [saving, setSaving] = useState(false);
   const [clients, setClients] = useState([]);
   const [items, setItems] = useState([]);
@@ -120,6 +121,9 @@ export default function QuoteEditor({ quoteId, onClose }) {
         setForm(f => ({ ...f, tax_rate: co.tax_rate, terms: co.payment_terms }));
         setLoading(false);
       }
+    }).catch(err => {
+      setError('Cannot connect to the backend server. Make sure it is running on port 3001.');
+      setLoading(false);
     });
   }, []);
 
@@ -208,6 +212,16 @@ export default function QuoteEditor({ quoteId, onClose }) {
   }
 
   if (loading) return <div className="flex items-center justify-center h-full text-gray-400">Loading...</div>;
+  if (error) return (
+    <div className="flex flex-col items-center justify-center h-full gap-4">
+      <div className="bg-red-50 border border-red-200 rounded-xl p-6 max-w-md text-center">
+        <p className="text-red-700 font-semibold mb-2">Backend not reachable</p>
+        <p className="text-red-600 text-sm">{error}</p>
+        <p className="text-gray-500 text-sm mt-3">In your terminal, make sure you see:<br/><code className="bg-gray-100 px-2 py-1 rounded text-xs">API running on :3001</code></p>
+      </div>
+      <button onClick={onClose} className="text-sm text-gray-500 underline">Go back</button>
+    </div>
+  );
 
   return (
     <div className="flex flex-col h-full">
