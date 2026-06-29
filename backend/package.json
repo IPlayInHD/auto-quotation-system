@@ -10,10 +10,12 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@sqlite.org/sqlite-wasm": "^3.53.0-build1",
     "better-sqlite3": "^12.11.1",
     "cors": "^2.8.6",
     "express": "^5.2.1",
     "pdfkit": "^0.19.1",
+    "sql.js": "^1.14.1",
     "uuid": "^14.0.1"
   }
 }
